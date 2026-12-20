@@ -1,17 +1,41 @@
-@model IEnumerable<Movie>
+@model MovieIndexViewModel
 @{ ViewData["Title"] = "Films"; }
 
 <h1>Films</h1>
-<table class="table">
-    <thead><tr><th>Id</th><th>Nom</th><th></th></tr></thead>
+<p><a asp-action="Create" class="btn btn-primary">Ajouter un film</a></p>
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th><a asp-action="Index" asp-route-sortOrder="@Model.NextNameSort" asp-route-pageSize="@Model.PageSize">Nom</a></th>
+            <th><a asp-action="Index" asp-route-sortOrder="@Model.NextGenreSort" asp-route-pageSize="@Model.PageSize">Genre</a></th>
+            <th></th>
+        </tr>
+    </thead>
     <tbody>
-        @foreach (var item in Model)
+        @foreach (var item in Model.Movies)
         {
             <tr>
-                <td>@item.Id</td>
                 <td>@item.Name</td>
-                <td><a asp-action="Details" asp-route-id="@item.Id">Détails</a></td>
+                <td>@item.Genre?.Name</td>
+                <td class="text-end">
+                    <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                </td>
             </tr>
         }
     </tbody>
 </table>
+
+<div class="d-flex align-items-center gap-3">
+    @if (Model.HasPrevious)
+    {
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-sortOrder="@Model.SortOrder" asp-route-page="@(Model.Page - 1)" asp-route-pageSize="@Model.PageSize">Précédent</a>
+    }
+    <span>Page @Model.Page sur @Model.TotalPages</span>
+    @if (Model.HasNext)
+    {
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-sortOrder="@Model.SortOrder" asp-route-page="@(Model.Page + 1)" asp-route-pageSize="@Model.PageSize">Suivant</a>
+    }
+</div>
