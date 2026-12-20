@@ -1,0 +1,14 @@
+@model IEnumerable<RentalRow>
+@{ ViewData["Title"] = "Locations"; }
+
+<h1>Locations</h1>
+<p><a asp-action="Create" class="btn btn-primary">Nouvelle location</a></p>
+<table class="table">
+    <thead><tr><th>Film</th><th>Client</th><th>Date</th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr><td>@item.MovieName</td><td>@item.CustomerName</td><td>@item.RentedAt.ToString("dd/MM/yyyy HH:mm")</td></tr>
+        }
+    </tbody>
+</table>

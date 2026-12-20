@@ -9,6 +9,7 @@
         <tr>
             <th><a asp-action="Index" asp-route-sortOrder="@Model.NextNameSort" asp-route-pageSize="@Model.PageSize">Nom</a></th>
             <th><a asp-action="Index" asp-route-sortOrder="@Model.NextGenreSort" asp-route-pageSize="@Model.PageSize">Genre</a></th>
+            <th>Disponible</th>
             <th></th>
         </tr>
     </thead>
@@ -18,6 +19,7 @@
             <tr>
                 <td>@item.Name</td>
                 <td>@item.Genre?.Name</td>
+                <td>@(item.IsAvailable ? "Oui" : "Non")</td>
                 <td class="text-end">
                     <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
                     <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
