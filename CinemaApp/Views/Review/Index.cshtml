@@ -1,0 +1,23 @@
+@model IEnumerable<Review>
+@{ ViewData["Title"] = "Avis"; }
+
+<h1>Avis : @ViewBag.MovieName</h1>
+<p><a asp-action="Create" asp-route-id="@ViewBag.MovieId" class="btn btn-primary">Donner un avis</a></p>
+
+@if (!Model.Any())
+{
+    <p>Aucun avis pour ce film.</p>
+}
+@foreach (var item in Model)
+{
+    <div class="border-bottom py-2">
+        <strong>@item.Rating/5</strong>
+        <span class="text-muted">@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</span>
+        <div>@item.Comment</div>
+        @if (item.Tags is not null)
+        {
+            <small class="text-muted">@string.Join(", ", item.Tags)</small>
+        }
+    </div>
+}
+<p class="mt-3"><a asp-controller="Movie" asp-action="Details" asp-route-id="@ViewBag.MovieId">Retour au film</a></p>

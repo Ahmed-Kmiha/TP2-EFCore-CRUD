@@ -1,5 +1,7 @@
 using CinemaApp.Data;
+using CinemaApp.Services;
 using Microsoft.EntityFrameworkCore;
+using MongoDB.Driver;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,13 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDbContext<RentalDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection2")));
+
+// MongoClient gère un pool de connexions et est thread-safe : une seule instance pour l'application.
+builder.Services.AddSingleton<IMongoClient>(_ =>
+    new MongoClient(builder.Configuration["MongoDb:ConnectionString"]));
+builder.Services.AddScoped(sp =>
+    sp.GetRequiredService<IMongoClient>().GetDatabase(builder.Configuration["MongoDb:Database"]));
+builder.Services.AddScoped<ReviewService>();
 
 var app = builder.Build();
 
