@@ -36,6 +36,23 @@ namespace CinemaApp.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Genres");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Drame"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Comédie"
+                        });
                 });
 
             modelBuilder.Entity("CinemaApp.Models.Movie", b =>
